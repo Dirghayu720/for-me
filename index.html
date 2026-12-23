@@ -1,0 +1,382 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Dirghayu!</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    color: white;
+    min-height: 100vh;
+    background:
+      linear-gradient(rgba(8,8,13,.86), rgba(10,8,13,.94)),
+      radial-gradient(circle at 50% 20%, #702323, #17151c 65%, #08080c);
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(90deg, transparent 49%, rgba(180,40,40,.08) 50%, transparent 51%),
+      repeating-linear-gradient(0deg, transparent 0 70px, rgba(255,255,255,.025) 71px);
+    z-index: -1;
+}
+
+header {
+    text-align: center;
+    padding: 55px 20px 35px;
+}
+
+.tag {
+    color: #e8b75b;
+    letter-spacing: 5px;
+    font-size: 12px;
+    margin-bottom: 18px;
+}
+
+h1 {
+    font-size: clamp(38px, 8vw, 75px);
+    color: #f4d38c;
+    text-shadow: 0 0 25px rgba(190,45,45,.6);
+    margin-bottom: 15px;
+}
+
+header p {
+    color: #d5d0d0;
+    font-size: 17px;
+}
+
+.container {
+    max-width: 1050px;
+    margin: auto;
+    padding: 20px;
+}
+
+.section-title {
+    text-align: center;
+    color: #e8b75b;
+    letter-spacing: 3px;
+    margin: 35px 0 25px;
+}
+
+.choices {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.choice {
+    background: rgba(28,25,31,.9);
+    border: 1px solid rgba(232,183,91,.4);
+    border-radius: 15px;
+    padding: 28px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.choice:hover {
+    transform: translateY(-7px);
+    border-color: #e8b75b;
+    box-shadow: 0 0 25px rgba(180,45,45,.3);
+}
+
+.choice .emoji {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.choice h2 {
+    color: #f4d38c;
+    margin-bottom: 10px;
+}
+
+.choice p {
+    color: #c5bfc0;
+    line-height: 1.6;
+}
+
+button {
+    background: #8e2525;
+    border: 1px solid #e8b75b;
+    color: white;
+    padding: 12px 23px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    margin-top: 18px;
+    transition: .25s;
+}
+
+button:hover {
+    background: #b63838;
+    transform: scale(1.04);
+}
+
+.page {
+    display: none;
+    max-width: 900px;
+    margin: 35px auto;
+    padding: 25px;
+    animation: appear .5s ease;
+}
+
+.page.active {
+    display: block;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.panel {
+    background: rgba(25,22,29,.94);
+    border: 1px solid rgba(232,183,91,.45);
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 10px 40px rgba(0,0,0,.35);
+}
+
+.panel h2 {
+    color: #f4d38c;
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.panel p {
+    color: #e0dada;
+    line-height: 1.9;
+    font-size: 16px;
+    margin-bottom: 15px;
+}
+
+.video-container {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%;
+    margin-top: 25px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #000;
+}
+
+.video-container iframe {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    inset: 0;
+    border: 0;
+}
+
+.video-note {
+    color: #c9bebe;
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+footer {
+    text-align: center;
+    color: #a9a0a0;
+    padding: 40px 15px;
+    font-size: 13px;
+}
+
+.gold {
+    color: #f4d38c;
+}
+
+@media(max-width:600px) {
+    header { padding-top: 40px; }
+    .panel { padding: 22px; }
+    .panel h2 { font-size: 26px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="tag">A SPECIAL DAY • A SPECIAL PERSON</div>
+    <h1>HAPPY BIRTHDAY!</h1>
+    <p>Today is all about you, Dirghayu.</p>
+</header>
+
+<main class="container" id="home">
+    <h2 class="section-title">CHOOSE YOUR DESTINATION</h2>
+
+    <div class="choices">
+
+        <div class="choice" onclick="openPage('rcb')">
+            <div class="emoji">🏏</div>
+            <h2>ROYAL CHALLENGERS</h2>
+            <p>Ee Sala Cup Namdu! The RCB journey and the dream of a three-peat.</p>
+            <button>Explore RCB</button>
+        </div>
+
+        <div class="choice" onclick="openPage('nepal')">
+            <div class="emoji">🇳🇵</div>
+            <h2>TEAM NEPAL</h2>
+            <p>The Rhinos, the supporters and the dream of the ODI World Cup.</p>
+            <button>Explore Nepal</button>
+        </div>
+
+        <div class="choice" onclick="openPage('virat')">
+            <div class="emoji">👑</div>
+            <h2>VIRAT KOHLI</h2>
+            <p>The King, his cover drives and the dream of 100 international centuries.</p>
+            <button>Explore Virat</button>
+        </div>
+
+    </div>
+</main>
+
+<!-- RCB PAGE -->
+<section class="page" id="rcb">
+    <div class="panel">
+        <h2>🔴 Royal Challengers Bengaluru</h2>
+
+        <p>
+        Some teams are supported because they win trophies, but RCB
+        has always been about passion, loyalty and never giving up.
+        From the atmosphere at the M. Chinnaswamy Stadium to the
+        unforgettable celebrations of the fans, RCB has created a
+        special place in cricket. Winning the IPL in 2025 made the
+        long wait worth it for millions of supporters. But for an
+        RCB fan, one trophy is never the end of the story. The next
+        target is even bigger: another championship, another
+        celebration and hopefully a historic three-peat. Ee Sala
+        Cup Namdu!
+        </p>
+
+        <button onclick="goHome()">← Back to birthday page</button>
+    </div>
+</section>
+
+<!-- NEPAL PAGE -->
+<section class="page" id="nepal">
+    <div class="panel">
+        <h2>🇳🇵 Team Nepal</h2>
+
+        <p>
+        Nepal cricket is more than just a sport. It represents the
+        dreams of thousands of fans who proudly support the Rhinos.
+        Every boundary, wicket and victory brings the country
+        together. Nepal has shown that determination and teamwork
+        can take a developing cricket nation a long way. The
+        supporters bring incredible energy to every match, whether
+        the team is playing at home or abroad. The biggest dream
+        remains to see Nepal compete on the ODI World Cup stage.
+        The journey is challenging, but the belief of the fans
+        remains strong. One day, the whole country hopes to
+        celebrate that achievement together.
+        </p>
+
+        <button onclick="goHome()">← Back to birthday page</button>
+    </div>
+</section>
+
+<!-- VIRAT PAGE -->
+<section class="page" id="virat">
+    <div class="panel">
+        <h2>👑 The King – Virat Kohli</h2>
+
+        <p>
+        Virat Kohli is one of the most celebrated cricketers of
+        his generation. His determination, consistency and passion
+        have inspired millions of cricket fans. From his famous
+        chases to his unforgettable celebrations, he has created
+        countless memories for supporters. And then there is his
+        cover drive: a beautiful shot that has become one of his
+        signatures. Every time he walks onto the field, fans hope
+        to witness something special. For Dirghayu, the dream is
+        to watch Kohli keep making history and reach the incredible
+        milestone of 100 international centuries. The King has
+        given cricket fans plenty of reasons to believe.
+        </p>
+
+        <h3 class="gold">A CLASSIC VIRAT KOHLI COVER DRIVE</h3>
+
+        <div class="video-container">
+            <iframe
+                src="https://www.youtube.com/embed/vDe_lmA6-ZA"
+                title="Virat Kohli classic cover drive - cricket.com.au"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen>
+            </iframe>
+        </div>
+
+        <p class="video-note">
+            Video: cricket.com.au — Kohli creams a classic cover drive.
+        </p>
+
+        <button onclick="goHome()">← Back to birthday page</button>
+    </div>
+</section>
+
+<footer>
+    MADE WITH ❤️ FOR DIRGHAYU
+    <br><br>
+    Keep dreaming. Keep believing. Keep winning.
+</footer>
+
+<script>
+function openPage(pageId) {
+    document.getElementById("home").style.display = "none";
+
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById(pageId).classList.add("active");
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    history.pushState({ page: pageId }, "");
+}
+
+function goHome() {
+    document.getElementById("home").style.display = "block";
+
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    history.pushState({ page: "home" }, "");
+}
+
+window.addEventListener("popstate", function() {
+    const page = history.state?.page;
+
+    if (page && page !== "home") {
+        document.getElementById("home").style.display = "none";
+
+        document.querySelectorAll(".page").forEach(p => {
+            p.classList.remove("active");
+        });
+
+        document.getElementById(page).classList.add("active");
+    } else {
+        document.getElementById("home").style.display = "block";
+
+        document.querySelectorAll(".page").forEach(p => {
+            p.classList.remove("active");
+        });
+    }
+});
+</script>
+
+</body>
+</html>
